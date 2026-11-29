@@ -15,6 +15,7 @@ public static class AuthFeatureExtensions
                 "Jwt:Key is missing or shorter than 32 characters. Set it with dotnet user-secrets.");
 
         services.AddScoped<ITokenService, TokenService>();
+        services.AddScoped<IOwnershipService, OwnershipService>();
 
         services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             .AddJwtBearer(options =>

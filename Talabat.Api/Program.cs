@@ -28,6 +28,9 @@ builder.Services.AddCors(options =>
 });
 
 builder.Services.AddAuthFeature(builder.Configuration);
+builder.Services.AddRestaurantFeature();
+builder.Services.AddOrderFeature();
+builder.Services.AddAdminFeature();
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(c =>
