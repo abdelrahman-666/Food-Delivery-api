@@ -19,29 +19,31 @@ public class ExceptionHandlingMiddleware(RequestDelegate next, ILogger<Exception
                 throw;
             }
 
-            var (status, title, detail) = ex switch
-            {
-                NotFoundException    => (StatusCodes.Status404NotFound, "Not Found", ex.Message),
-                BadRequestException  => (StatusCodes.Status400BadRequest, "Bad Request", ex.Message),
-                ForbiddenException   => (StatusCodes.Status403Forbidden, "Forbidden", ex.Message),
-                _                    => (StatusCodes.Status500InternalServerError, "Server Error",
-                                         "An unexpected error occurred.")
-            };
+          var (status, title, detail) = ex switch
+{
+    NotFoundException     => (StatusCodes.Status404NotFound, "Not Found", ex.Message),
+    BadRequestException   => (StatusCodes.Status400BadRequest, "Bad Request", ex.Message),
+    ForbiddenException    => (StatusCodes.Status403Forbidden, "Forbidden", ex.Message),
+    UnauthorizedException => (StatusCodes.Status401Unauthorized, "Unauthorized", ex.Message),
+    _                     => (StatusCodes.Status500InternalServerError, "Server Error",
+                              "An unexpected error occurred.")
+};
 
-            if (status == StatusCodes.Status500InternalServerError)
-                logger.LogError(ex, "Unhandled exception");
+if (status == StatusCodes.Status500InternalServerError)
+    logger.LogError(ex, "Unhandled exception");
 
-            var problem = new ProblemDetails
-            {
-                Status = status,
-                Title = title,
-                Detail = detail
-            };
+var problem = new ProblemDetails
+{
+    Status = status,
+    Title = title,
+    Detail = detail
+};
 
-            context.Response.Clear();
-            context.Response.StatusCode = status;
-            await context.Response.WriteAsJsonAsync(problem, (System.Text.Json.JsonSerializerOptions?)null,
-                "application/problem+json");
+// Do NOT call context.Response.Clear() — it strips CORS headers set by UseCors().
+context.Response.Headers.CacheControl = "no-store";
+context.Response.StatusCode = status;
+await context.Response.WriteAsJsonAsync(problem, (System.Text.Json.JsonSerializerOptions?)null,
+    "application/problem+json");
         }
     }
 }

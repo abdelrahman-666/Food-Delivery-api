@@ -16,6 +16,10 @@ public static class AuthFeatureExtensions
 
         services.AddScoped<ITokenService, TokenService>();
         services.AddScoped<IOwnershipService, OwnershipService>();
+        services.AddScoped<ITokenService, TokenService>();
+        services.AddScoped<IOwnershipService, OwnershipService>();
+        services.AddScoped<IAuthService, AuthService>();
+        services.AddScoped<IUserService, UserService>();
 
         services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             .AddJwtBearer(options =>
