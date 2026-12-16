@@ -8,7 +8,8 @@ namespace Talabat.Api.Services;
 
 public class AdminOrderService(
     AppDbContext db,
-    ICurrentUserService currentUser) : IAdminOrderService
+    ICurrentUserService currentUser,
+    IOwnershipService ownership) : IAdminOrderService
 {
     public async Task<PagedResult<AdminOrderResponse>> GetOrdersAsync(
         OrderStatus? status,
@@ -60,5 +61,55 @@ public class AdminOrderService(
 
         return PagedResult<AdminOrderResponse>.Create(
             orders, total, p, size);
+    }
+
+    public async Task<AdminOrderResponse> UpdateOrderStatusAsync(
+        int orderId,
+        UpdateOrderStatusRequest request)
+    {
+        if (!currentUser.IsAuthenticated || currentUser.UserId is null)
+            throw new UnauthorizedException("Invalid authentication token.");
+
+        if (currentUser.Role is not (UserRole.Admin or UserRole.RestaurantOwner))
+            throw new ForbiddenException("You are not authorized to update orders.");
+
+        if (!request.Status.HasValue)
+            throw new BadRequestException("A new order status is required.");
+
+        var order = await db.Orders
+            .Include(o => o.Customer)
+            .Include(o => o.Restaurant)
+            .FirstOrDefaultAsync(o => o.OrderId == orderId);
+
+        if (order is null)
+            throw new NotFoundException("Order not found.");
+
+        if (!await ownership.IsOwnerOrAdminAsync(order.RestaurantId))
+            throw new ForbiddenException("You are not authorized to update this order.");
+
+        if (request.Status.Value == OrderStatus.Cancelled)
+            throw new BadRequestException("Admins and owners cannot cancel orders.");
+
+        if (!OrderStatusTransitions.CanTransition(
+            order.Status,
+            request.Status.Value,
+            currentUser.Role))
+        {
+            throw new BadRequestException("Invalid order status transition.");
+        }
+
+        order.Status = request.Status.Value;
+
+        await db.SaveChangesAsync();
+
+        return new AdminOrderResponse
+        {
+            OrderId = order.OrderId,
+            CustomerName = order.Customer.FullName,
+            RestaurantName = order.Restaurant.Name,
+            TotalPrice = order.TotalPrice,
+            Status = order.Status,
+            CreatedAt = order.CreatedAt
+        };
     }
 }
