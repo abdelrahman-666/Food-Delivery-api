@@ -11,4 +11,8 @@ public interface IAdminOrderService
         int? restaurantId,
         int? page,
         int? pageSize);
+
+    Task<AdminOrderResponse> UpdateOrderStatusAsync(
+        int orderId,
+        UpdateOrderStatusRequest request);
 }

@@ -26,4 +26,14 @@ public class AdminOrdersController(IAdminOrderService adminOrderService) : Contr
 
         return Ok(result);
     }
+
+    [HttpPatch("api/orders/{id:int}/status")]
+    public async Task<ActionResult<AdminOrderResponse>> UpdateOrderStatus(
+        int id,
+        [FromBody] UpdateOrderStatusRequest request)
+    {
+        var result = await adminOrderService.UpdateOrderStatusAsync(id, request);
+
+        return Ok(result);
+    }
 }
