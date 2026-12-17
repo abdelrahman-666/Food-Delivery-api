@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Talabat.Api.DTOs.Orders;
+using Talabat.Api.Helpers;
 using Talabat.Api.Services;
 
 namespace Talabat.Api.Controllers;
@@ -23,7 +24,11 @@ public class OrdersController : ControllerBase
     [Authorize(Roles = "Customer")]
     public async Task<ActionResult<OrderDto>> Create(CreateOrderDto dto)
     {
-        var order = await _orderService.CreateAsync(_currentUser.UserId!.Value, dto);
+        // Safe check: never use "!" on a value that can be null
+        if (_currentUser.UserId is not int customerId)
+            throw new UnauthorizedException("Invalid authentication token.");
+
+        var order = await _orderService.CreateAsync(customerId, dto);
         return Created($"/api/orders/{order.OrderId}", order);
     }
 }

@@ -25,8 +25,9 @@ public class OrderService : IOrderService
         if (dto.Items == null || dto.Items.Count == 0)
             throw new BadRequestException("The order must contain at least one item.");
 
-        if (dto.Items.Any(i => i.Quantity < 1))
-            throw new BadRequestException("Quantity must be at least 1.");
+        // Check every line BEFORE summing, so huge numbers can never overflow
+        if (dto.Items.Any(i => i.Quantity < 1 || i.Quantity > 50))
+            throw new BadRequestException("Quantity must be between 1 and 50.");
 
         // Everything below happens in one transaction: all saved or nothing saved
         using var transaction = await _db.Database.BeginTransactionAsync();
@@ -74,6 +75,7 @@ public class OrderService : IOrderService
             if (!menuItem.IsAvailable)
                 throw new BadRequestException($"'{menuItem.Title}' is not available right now.");
 
+            // After merging duplicates the total quantity can still be more than 50
             if (line.Quantity > 50)
                 throw new BadRequestException($"Quantity of '{menuItem.Title}' cannot be more than 50.");
 
@@ -105,6 +107,7 @@ public class OrderService : IOrderService
             DeliveryAddress = order.DeliveryAddress,
             Status = order.Status,
             CreatedAt = order.CreatedAt,
+            HasReview = false, // a brand new order has no review yet
             Items = order.Items.Select(i => new OrderItemDto
             {
                 MenuItemId = i.MenuItemId,
