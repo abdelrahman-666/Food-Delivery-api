@@ -39,7 +39,7 @@ public class CreateRestaurantDto
     public string Name { get; set; } = string.Empty;
 
     [Required]
-    [MaxLength(100)]
+    [MaxLength(60)]
     public string CuisineCategory { get; set; } = string.Empty;
 
     [Range(0, 10000, ErrorMessage = "DeliveryFee must be 0 or greater.")]
@@ -56,7 +56,7 @@ public class UpdateRestaurantDto
     public string Name { get; set; } = string.Empty;
 
     [Required]
-    [MaxLength(100)]
+    [MaxLength(60)]
     public string CuisineCategory { get; set; } = string.Empty;
 
     [Range(0, 10000, ErrorMessage = "DeliveryFee must be 0 or greater.")]
@@ -68,5 +68,6 @@ public class UpdateRestaurantDto
 
 public class UpdateRestaurantStatusDto
 {
-    public bool IsActive { get; set; }
+    [Required]
+    public bool? IsActive { get; set; }
 }

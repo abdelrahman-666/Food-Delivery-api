@@ -181,7 +181,7 @@ public class RestaurantService(
         var restaurant = await db.Restaurants.FirstOrDefaultAsync(r => r.RestaurantId == id)
             ?? throw new NotFoundException("Restaurant not found.");
 
-        restaurant.IsActive = dto.IsActive;
+        restaurant.IsActive = dto.IsActive!.Value;
         await db.SaveChangesAsync();
 
         return await ProjectToDetailsDto(
