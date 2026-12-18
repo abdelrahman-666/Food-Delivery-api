@@ -7,6 +7,7 @@ public static class AdminFeatureExtensions
     public static IServiceCollection AddAdminFeature(this IServiceCollection services)
     {
         services.AddScoped<IAdminOrderService, AdminOrderService>();
+        services.AddScoped<IStatsService, StatsService>();
 
         return services;
     }
