@@ -13,5 +13,6 @@ public class OrderDto
     public string DeliveryAddress { get; set; } = string.Empty;
     public OrderStatus Status { get; set; }
     public DateTime CreatedAt { get; set; }
+    public bool HasReview { get; set; }
     public List<OrderItemDto> Items { get; set; } = new();
 }
