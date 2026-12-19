@@ -8,6 +8,7 @@ public static class AdminFeatureExtensions
     {
         services.AddScoped<IAdminOrderService, AdminOrderService>();
         services.AddScoped<IStatsService, StatsService>();
+        services.AddScoped<IReviewService, ReviewService>();
 
         return services;
     }
