@@ -31,7 +31,6 @@ builder.Services.AddAuthFeature(builder.Configuration);
 builder.Services.AddRestaurantFeature();
 builder.Services.AddOrderFeature();
 builder.Services.AddAdminFeature();
-builder.Services.AddReviewsFeature();
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(c =>

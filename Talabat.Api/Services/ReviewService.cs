@@ -4,7 +4,6 @@ using Talabat.Api.DTOs.Reviews;
 using Talabat.Api.Helpers;
 using Talabat.Api.Models.Entities;
 using Talabat.Api.Models.Enums;
-
 namespace Talabat.Api.Services;
 
 public class ReviewService(
@@ -38,11 +37,19 @@ public class ReviewService(
             CustomerId = customerId,
             RestaurantId = order.RestaurantId,
             Rating = dto.Rating,
-            Comment = dto.Comment?.Trim()
+            Comment = string.IsNullOrWhiteSpace(dto.Comment) ? null : dto.Comment.Trim()
         };
 
         db.Reviews.Add(review);
-        await db.SaveChangesAsync();
+
+        try
+        {
+            await db.SaveChangesAsync();
+        }
+        catch (DbUpdateException)
+        {
+            throw new BadRequestException("This order has already been reviewed.");
+        }
 
         return new ReviewDto
         {
