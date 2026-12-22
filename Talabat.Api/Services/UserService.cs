@@ -26,6 +26,25 @@ public class UserService(AppDbContext db, ICurrentUserService currentUser) : IUs
         return ToProfile(user);
     }
 
+    public async Task<ChangePasswordResponse> ChangePasswordAsync(ChangePasswordRequest request)
+    {
+        var user = await FindCurrentUserAsync();
+
+        if (!BCrypt.Net.BCrypt.Verify(request.CurrentPassword, user.PasswordHash))
+            throw new BadRequestException("Current password is incorrect.");
+
+        if (request.NewPassword == request.CurrentPassword)
+            throw new BadRequestException("New password must be different from your current password.");
+
+        user.PasswordHash = BCrypt.Net.BCrypt.HashPassword(request.NewPassword);
+        await db.SaveChangesAsync();
+
+        return new ChangePasswordResponse
+        {
+            Message = "Password updated successfully."
+        };
+    }
+
     public async Task<PagedResult<UserProfileResponse>> GetOwnersAsync(int? page, int? pageSize)
     {
         var (p, size) = PagedResult<UserProfileResponse>.Normalize(page, pageSize);
