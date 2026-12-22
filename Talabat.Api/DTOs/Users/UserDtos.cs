@@ -36,3 +36,17 @@ public class CreateOwnerRequest
     [Phone, StringLength(30)]
     public string? PhoneNumber { get; set; }
 }
+
+public class ChangePasswordRequest
+{
+    [Required]
+    public string CurrentPassword { get; set; } = string.Empty;
+
+    [Required, StringLength(100, MinimumLength = 8)]
+    public string NewPassword { get; set; } = string.Empty;
+}
+
+public class ChangePasswordResponse
+{
+    public string Message { get; set; } = string.Empty;
+}

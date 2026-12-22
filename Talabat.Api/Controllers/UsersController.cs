@@ -19,6 +19,10 @@ public class UsersController(IUserService userService) : ControllerBase
     public async Task<ActionResult<UserProfileResponse>> UpdateMe(UpdateProfileRequest request) =>
         Ok(await userService.UpdateMeAsync(request));
 
+    [HttpPut("api/users/me/password")]
+    public async Task<ActionResult<ChangePasswordResponse>> ChangePassword(ChangePasswordRequest request) =>
+        Ok(await userService.ChangePasswordAsync(request));
+
     [HttpGet("api/admin/owners")]
     [Authorize(Roles = nameof(UserRole.Admin))]
     public async Task<ActionResult<PagedResult<UserProfileResponse>>> GetOwners(int? page, int? pageSize) =>
