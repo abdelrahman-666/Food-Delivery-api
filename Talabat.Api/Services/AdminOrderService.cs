@@ -87,9 +87,6 @@ public class AdminOrderService(
         if (!await ownership.IsOwnerOrAdminAsync(order.RestaurantId))
             throw new ForbiddenException("You are not authorized to update this order.");
 
-        if (request.Status.Value == OrderStatus.Cancelled)
-            throw new BadRequestException("Admins and owners cannot cancel orders.");
-
         if (!OrderStatusTransitions.CanTransition(
             order.Status,
             request.Status.Value,
