@@ -17,6 +17,8 @@ public static class OrderStatusTransitions
                 (OrderStatus.Pending, OrderStatus.Preparing) => true,
                 (OrderStatus.Preparing, OrderStatus.OutForDelivery) => true,
                 (OrderStatus.OutForDelivery, OrderStatus.Delivered) => true,
+                (OrderStatus.Pending or OrderStatus.Preparing or OrderStatus.OutForDelivery,
+                    OrderStatus.Cancelled) => true,
                 _ => false
             },
 
