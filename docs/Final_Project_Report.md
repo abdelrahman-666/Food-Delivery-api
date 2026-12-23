@@ -158,11 +158,11 @@ stateDiagram-v2
    - <img width="707" height="320" alt="image" src="https://github.com/user-attachments/assets/6cd9a6cd-331b-4477-a4b8-c47847168b8e" />
 
 3. **Restaurants Catalog (`/restaurants`):** Browsing active restaurants with search, cuisine filter, max delivery fee, min rating, and pagination.
-   - *[Insert Screenshot: Restaurants Catalog Page]*
+   - *[Restaurants Catalog Page]*
    - <img width="698" height="315" alt="image" src="https://github.com/user-attachments/assets/24575a8c-50d0-4858-9b01-2d3733f72ab4" />
 
 4. **Restaurant Details & Menu (`/restaurants/:id`):** Viewing restaurant info, rating, and menu items (no Add to Cart buttons for Guests)
-   - *[Insert Screenshot: Restaurant Details Page (Guest View)]*
+   - *[Restaurant Details Page (Guest View)]*
    - <img width="710" height="326" alt="image" src="https://github.com/user-attachments/assets/7c41bd46-2e7b-4047-bfc8-510c56949d67" />
    - <img width="707" height="260" alt="image" src="https://github.com/user-attachments/assets/eab3bdb0-8b93-410b-a31b-a683abe61d04" />
    - <img width="702" height="371" alt="image" src="https://github.com/user-attachments/assets/6856ce1c-67ee-452a-b89f-4199c7ba59cc" />
@@ -181,11 +181,11 @@ stateDiagram-v2
 6. **Cart & Checkout (`/cart`):** Cart items, +/- quantity buttons, subtotal + delivery fee + total, delivery address input, and Place Order button.
    - *[Cart & Checkout Page]*
    - <img width="685" height="413" alt="image" src="https://github.com/user-attachments/assets/2b9eb538-654f-4ffe-a564-4fee188dff23" />
-   - <img width="665" height="434" alt="image" src="https://github.com/user-attachments/assets/0b8c8672-c3bb-4531-aaa8-bb8305129d5d" />
+
 
 
 7. **My Orders (`/my-orders`):** Customer order history table with status badges, Track button, and Cancel popup for `Pending` orders.
-   - *[Insert Screenshot: My Orders Page + Cancel Popup]*
+   - *[My Orders Page + Cancel Popup]*
    - <img width="670" height="438" alt="image" src="https://github.com/user-attachments/assets/ff7fc6b1-487e-4dc8-96ca-0f0540fd1792" />
    - <img width="617" height="436" alt="image" src="https://github.com/user-attachments/assets/bb244f77-674f-4a2c-bd18-db6ba3597587" />
 
@@ -199,6 +199,8 @@ stateDiagram-v2
 9. **Rating & Reviews:** Adding a 1–5 star rating and comment on a `Delivered` order, and seeing it on the restaurant page.
    - *[Review Form & Restaurant Reviews]*
    - <img width="707" height="316" alt="image" src="https://github.com/user-attachments/assets/494b0747-c19a-4103-845a-92a41a660dad" />
+   - <img width="704" height="322" alt="image" src="https://github.com/user-attachments/assets/8f03c439-55fd-4df7-868a-9f8ea3e0c187" />
+
 
 
 ### 7.3 Restaurant Owner Pages (`owner1@fooddelivery.test` / `owner2@fooddelivery.test`)
@@ -214,7 +216,7 @@ stateDiagram-v2
 11. **Manage Menu Items (`/manage-menu-items`):** Viewing menu items, adding/editing an item with image preview, and turning availability on/off.
     - *[Manage Menu Items & Form Page]*
     - <img width="707" height="320" alt="image" src="https://github.com/user-attachments/assets/aa414f00-6de0-4b66-904b-8c2daf130ecd" />
-    - <img width="704" height="325" alt="image" src="https://github.com/user-attachments/assets/9d6c4aea-463c-438d-89df-b92fe0b93581" />
+
 
 
 12. **Incoming Orders (`/owner/orders`):** Orders for the owner's restaurant only, status tabs, Order Details popup, and buttons to move status forward (`Start preparing → Send out → Mark delivered`).
@@ -226,10 +228,9 @@ stateDiagram-v2
 
 ### 7.4 Admin Pages (`admin@fooddelivery.test`)
 13. **Admin Dashboard (`/admin/dashboard`):** Total platform revenue, orders across all restaurants, order status summary, and restaurants list.
-    - *[: Admin Dashboard]*
+    - *[Admin Dashboard]*
     - <img width="1411" height="646" alt="image" src="https://github.com/user-attachments/assets/7f0cefbb-9177-4f28-bb40-bc530a443811" />
     - <img width="1408" height="634" alt="image" src="https://github.com/user-attachments/assets/75b6a248-e3f8-4be5-bdf8-8fc4cc0fd94d" />
-    - <img width="1423" height="643" alt="image" src="https://github.com/user-attachments/assets/2913eb5d-9ff4-46fe-80a3-d93edf77231a" />
 14. **Manage Restaurants & Add Restaurant (`/manage-restaurants`, `/manage-restaurants/new`):** Choosing an owner from the dropdown, creating a new owner with the `+ Add Owner` popup, and activating/deactivating restaurants.
     - *[Manage Restaurants & Add Restaurant / Add Owner Popup]*
     - <img width="705" height="317" alt="image" src="https://github.com/user-attachments/assets/f7d44e0c-e3be-472f-ab80-e1efaf49ad75" />
