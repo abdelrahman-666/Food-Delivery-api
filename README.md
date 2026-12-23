@@ -17,7 +17,7 @@ This is the backend API for our **Food Ordering & Delivery (Talabat)** web proje
 | EF Core Migration Tools | `Microsoft.EntityFrameworkCore.Design`, `Microsoft.EntityFrameworkCore.Tools` | `10.*` |
 | Login Tokens (JWT) | `Microsoft.AspNetCore.Authentication.JwtBearer` | `10.*` |
 | Password Hashing | `BCrypt.Net-Next` | `4.2.0` |
-| API Testing Page | `Swashbuckle.AspNetCore` (Swagger) | `10.*` |
+| API Testing Page | `Swashbuckle.AspNetCore` (Swagger), `Microsoft.AspNetCore.OpenApi` | `10.*` / `10.0.15` |
 
 ---
 
@@ -105,7 +105,7 @@ The database has 6 tables created using EF Core Code-First Migrations (`20261128
 
 ---
 
-## API Endpoints
+## API Endpoints (26 Total)
 
 All endpoints start with `/api`. List endpoints use pagination (`page >= 1`, `pageSize` between `1` and `50`, default `10`). Errors return clear JSON messages (`ProblemDetails`).
 
@@ -116,6 +116,7 @@ All endpoints start with `/api`. List endpoints use pagination (`page >= 1`, `pa
 | `POST` | `/api/auth/login` | Anyone | Checks email/password and returns a JWT token + user info |
 | `GET` | `/api/users/me` | Logged-in user | Gets the logged-in user's profile |
 | `PUT` | `/api/users/me` | Logged-in user | Updates full name and phone number (cannot change role or email) |
+| `PUT` | `/api/users/me/password` | Logged-in user | Changes the logged-in user's password after checking the current password with BCrypt |
 | `GET` | `/api/admin/owners` | `Admin` | Lists all Restaurant Owner accounts (for assigning owners) |
 | `POST` | `/api/admin/owners` | `Admin` | Creates a new Restaurant Owner account |
 
@@ -145,7 +146,7 @@ All endpoints start with `/api`. List endpoints use pagination (`page >= 1`, `pa
 | Method | Route | Who Can Use It | What It Does |
 | --- | --- | --- | --- |
 | `GET` | `/api/admin/orders` | `Admin`, `RestaurantOwner` | Lists incoming orders (Admin sees all, Owner sees only their restaurant's orders) |
-| `PATCH` | `/api/orders/{id:int}/status` | `Admin`, Owning Owner | Moves an order to the next status (`Pending -> Preparing -> OutForDelivery -> Delivered`) |
+| `PATCH` | `/api/orders/{id:int}/status` | `Admin`, Owning Owner | Moves an order forward (`Pending -> Preparing -> OutForDelivery -> Delivered`) or cancels an active order before delivery |
 | `GET` | `/api/admin/stats/revenue` | `Admin`, `RestaurantOwner` | Shows total revenue from `Delivered` orders, order counts by status, and revenue per restaurant |
 | `POST` | `/api/reviews` | `Customer` | Adds a 1 to 5 star rating and comment for a `Delivered` order (once per order) |
 | `GET` | `/api/restaurants/{id:int}/reviews` | Anyone (active) / Admin & Owner | Lists reviews for a restaurant |

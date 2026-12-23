@@ -11,10 +11,10 @@ Each team member built both the **Backend (API)** and the **Frontend (React page
 
 | Member | Name | GitHub | What They Built |
 | --- | --- | --- | --- |
-| **Member 1** | Abdelrahman Mohsen Sarhan Ali | `@abdelrahman-666` | **Team Lead — Setup, Auth & Users:** Created the GitHub repos and managed PR reviews. Built the 6 database tables, EF Core setup, initial migration, and sample data seeder. Set up `Program.cs` (error handling, CORS, security headers, Swagger) and shared helpers. Built Register, Login, Profile, and Admin Owner APIs (`AuthController`, `UsersController`). On the frontend, built the Axios client, `AuthContext`, `ProtectedRoute`, Login, Register, Profile, and Forbidden pages, plus the ERD, API README, and Final Report. |
+| **Member 1** | Abdelrahman Mohsen Sarhan Ali | `@abdelrahman-666` | **Team Lead — Setup, Auth & Users:** Created both GitHub repos and managed PR reviews. Built the 6 database tables, EF Core setup, initial migration, and sample data seeder. Set up `Program.cs` (error handling, CORS, security headers, Swagger) and shared helpers. Built Register, Login, Profile, Change Password (`PUT /api/users/me/password`), and Admin Owner APIs (`AuthController`, `UsersController`). On the frontend, built the Axios client, `AuthContext`, `ProtectedRoute`, Login, Register, Profile (with Change Password), and Forbidden pages, plus the ERD, API README, and Final Report. |
 | **Member 2** | Wesal Emad | `@wesal-emad` | **Restaurants & Menu:** Built the Restaurant and Menu Item APIs (`RestaurantsController`, `MenuItemsController`) with search, cuisine filter, max delivery fee filter, min rating filter, pagination, and public guest caching. On the frontend, built the Restaurant Catalog page, Restaurant Details & Menu page, Manage Restaurants page (with Add Owner modal), and Manage Menu Items page. |
-| **Member 3** | Basmala Mohamed | `@BasmalaMohamed222` | **Customer Ordering:** Built the Customer Order APIs (`OrdersController`) for placing orders with server-side price calculation, viewing order history, viewing order details, and cancelling `Pending` orders. On the frontend, built `CartContext` (with `localStorage` saving and one-restaurant-per-cart rule), Checkout page, My Orders page, and the live Order Tracking page (auto-refreshes every 10 seconds). |
-| **Member 4** | Sara Adel | `@saraadel07` | **Web Setup, Admin/Owner Orders, Revenue & Reviews:** Set up the initial React + Vite + Bootstrap project, Navbar, and shared UI components (`Spinner`, `Pagination`, `ConfirmModal`, `EmptyState`, `StatusBadge`, `Toast.js`). Built the Admin/Owner Incoming Orders, Order Status Update, Revenue Stats, and Reviews APIs (`AdminOrdersController`, `StatsController`, `ReviewsController`). On the frontend, built the Admin & Owner Dashboards, Incoming Orders page, Order Details modal, and Revenue Summary page. |
+| **Member 3** | Basmala Mohamed | `@BasmalaMohamed222` | **Customer Ordering:** Built the Customer Order APIs (`OrdersController`) for placing orders with server-side price calculation, viewing order history, viewing order details, and cancelling `Pending` orders. On the frontend, built `CartContext` (with `localStorage` saving and one-restaurant-per-cart rule), connected Add to Cart and the switch-restaurant popup on the menu page, Checkout page, My Orders page, and the live Order Tracking page (auto-refreshes every 10 seconds). |
+| **Member 4** | Sara Adel | `@saraadel07` | **Web Setup, Admin/Owner Orders, Revenue, Reviews & UI Polish:** Set up the React + Vite + Bootstrap project, Navbar, and shared UI components (`Spinner`, `Pagination`, `ConfirmModal`, `EmptyState`, `StatusBadge`, `Toast.js`). Built the Admin/Owner Incoming Orders (with order status updates and cancellation), Revenue Stats, and Reviews APIs (`AdminOrdersController`, `StatsController`, `ReviewsController`). On the frontend, built the Admin & Owner Dashboards, Incoming Orders page, Order Details modal, Revenue Summary page, Reviews UI (`StarRating`, `ReviewForm`, `ReviewDialog`, `ReviewsList`, `ReviewsCenterPage`), redesigned Home Page, and site-wide Dark Mode. |
 
 ---
 
@@ -22,7 +22,7 @@ Each team member built both the **Backend (API)** and the **Frontend (React page
 
 Our Talabat app is split into two separate projects in two GitHub repositories:
 
-- **Backend (`Food-Delivery-api`):** Built with **ASP.NET Core (.NET 10)**, **Entity Framework Core**, and **PostgreSQL**. It has 25 REST API endpoints under `/api` and a Swagger page for testing.
+- **Backend (`Food-Delivery-api`):** Built with **ASP.NET Core (.NET 10)**, **Entity Framework Core**, and **PostgreSQL**. It has 26 REST API endpoints under `/api` and a Swagger page for testing.
 - **Frontend (`Food-Delivery-web`):** Built with **React 19**, **Vite 8**, **Bootstrap 5**, **React Router 7**, **Axios**, and **React Toastify**. All styling is in CSS files (no inline styles).
 - **How they talk:** The React app sends JSON requests over HTTPS to `https://localhost:7000/api`. When a user logs in, the backend sends back a JWT token, and React attaches that token to every protected request.
 
@@ -31,7 +31,7 @@ flowchart LR
     Browser["User Browser (React App · localhost:5173)"]
     Axios["Axios Client (Adds Login Token)"]
     API["ASP.NET Core API (HTTPS · localhost:7000)"]
-    Controllers["8 Controllers (25 Endpoints)"]
+    Controllers["8 Controllers (26 Endpoints)"]
     Services["Services (Rules & Checks)"]
     EFCore["EF Core (Database Queries)"]
     DB[("PostgreSQL (6 Tables)")]
@@ -89,20 +89,22 @@ Orders follow strict rules so nobody can skip steps or move backwards:
 ```mermaid
 stateDiagram-v2
     [*] --> Pending : Customer places order
-    Pending --> Cancelled : Customer cancels (POST /cancel)
+    Pending --> Cancelled : Customer or Owner/Admin cancels
     Pending --> Preparing : Owner or Admin updates status
+    Preparing --> Cancelled : Owner or Admin cancels
     Preparing --> OutForDelivery : Owner or Admin updates status
+    OutForDelivery --> Cancelled : Owner or Admin cancels
     OutForDelivery --> Delivered : Owner or Admin updates status (Customer can now review)
     Delivered --> [*]
     Cancelled --> [*]
 ```
 
-### All 25 API Endpoints (8 Controllers)
+### All 26 API Endpoints (8 Controllers)
 
 | Part | Endpoints | Who Can Use Them | Caching |
 | --- | --- | --- | --- |
 | **Auth** | `POST /api/auth/register`, `POST /api/auth/login` | Anyone | `no-store` |
-| **User Profile** | `GET /api/users/me`, `PUT /api/users/me` | Logged-in user | `no-store` |
+| **User Profile & Password** | `GET /api/users/me`, `PUT /api/users/me`, `PUT /api/users/me/password` | Logged-in user | `no-store` |
 | **Manage Owners** | `GET /api/admin/owners`, `POST /api/admin/owners` | `Admin` | `no-store` |
 | **Public Restaurants** | `GET /api/restaurants`, `GET /api/restaurants/{id:int}` | Anyone (active) / Admin & Owner (inactive) | 60s public cache for Guests; `no-store` when logged in |
 | **Manage Restaurants** | `GET /api/restaurants/manage` | `Admin`, `RestaurantOwner` | `no-store` |
@@ -118,14 +120,14 @@ stateDiagram-v2
 
 ---
 
-## 5. Security & Performance
+## 5. Security, Performance & Extra Features
 
 ### How We Keep the App Safe
 - **Safe Passwords:** Passwords are hashed using **BCrypt** before saving to the database. Even if someone sees the database, they cannot read the passwords.
 - **Hidden Secrets:** Database passwords and the JWT secret key (32+ characters) are stored in `dotnet user-secrets` locally and are never uploaded to GitHub.
 - **Role & Ownership Checks:** Every protected route checks the user's JWT token and role (`[Authorize]`). On top of that, `IOwnershipService` checks that a Restaurant Owner can only edit their own restaurant, menu items, and orders (otherwise it returns `403 Forbidden`).
 - **Server-Side Prices:** When a customer places an order, the backend ignores any price sent by the browser and reads the real item prices and delivery fee directly from PostgreSQL inside a database transaction.
-- **Safe Profile Edits:** Users can only edit their own name and phone number. They cannot change their role or email.
+- **Safe Profile & Password Edits:** Users can only edit their own name, phone number, and password (after checking their current password with BCrypt). They cannot change their role or email.
 
 ### How We Keep the App Fast
 - **Server-Side Filtering & Search:** Restaurant search (`ILike`), cuisine filter, max delivery fee, and min rating all run directly in PostgreSQL instead of loading everything into memory.
@@ -133,15 +135,23 @@ stateDiagram-v2
 - **Database Indexes:** Indexes on all foreign keys and `Orders.CreatedAt` speed up queries.
 - **Smart Caching:** Logged-in requests always use `Cache-Control: no-store`. Public restaurant and menu lists allow 60-second caching (`public, max-age=60` with `Vary: Authorization`) only for guests who are not logged in.
 
+### Extra Features Added (Bonus)
+- **Change Password:** Any logged-in user can safely change their password on `/profile` (`PUT /api/users/me/password`).
+- **Site-Wide Dark Mode:** Light/Dark toggle in the Navbar saved in `localStorage` with a matching dark logo and no flash on page reload.
+- **Reviews Center (Admin & Owner):** Dedicated `/admin/reviews` and `/owner/reviews` pages with star rating bars and star-level filtering, plus a Latest Reviews section on Dashboards.
+- **Interactive Home Page & Order Again:** Landing page with a cuisine picker, top-rated restaurants list, and an "Order Again" section for returning customers.
+- **Admin/Owner Order Cancellation & Quick Owner Creation:** Admins and Owners can cancel active orders before delivery, and Admins can create new Restaurant Owner accounts right inside the Add Restaurant page.
+
 ---
 
 ## 6. Frontend Structure (`Food-Delivery-web`)
 
-- **App Wrapping (`src/main.jsx`):** `BrowserRouter → AuthProvider → CartProvider → App`.
+- **App Wrapping (`src/main.jsx`):** `ThemeProvider → BrowserRouter → AuthProvider → CartProvider → App`.
 - **Shared State (React Contexts):**
   - `AuthContext` keeps track of the logged-in user and JWT token in `localStorage`, and clears cart data on logout.
   - `CartContext` uses `useReducer` to manage cart items, saves each user's cart separately in `localStorage`, and makes sure all items in the cart come from one restaurant at a time.
-- **Reusable Components (`src/components/`):** `Navbar` (shows links based on user role), `ProtectedRoute` (blocks unauthorized users), `Spinner`, `Pagination`, `ConfirmModal`, `EmptyState`, `StatusBadge`, `RestaurantCard`, `MenuItemCard`, `OrderDetailsModal`, and `Toast.js` (shows clean success and error popups).
+  - `ThemeContext` saves the user's Light/Dark mode choice in `localStorage` and syncs it across browser tabs.
+- **Reusable Components (`src/components/`):** `Navbar` (shows links based on user role), `ThemeToggle`, `ProtectedRoute` (blocks unauthorized users), `Spinner`, `Pagination`, `ConfirmModal`, `EmptyState`, `StatusBadge`, `RestaurantCard`, `MenuItemCard`, `OrderDetailsModal`, `StarRating`, `ReviewForm`, `ReviewDialog`, `ReviewsList`, and `Toast.js` (shows clean success and error popups).
 - **Clean Route Files (`src/routes/`):** Routes are split by feature (`AuthRoutes`, `RestaurantRoutes`, `OrderRoutes`, `AdminRoutes`, `AdminOperationsRoutes`) and joined in `AppRoutes`.
 
 ---
@@ -174,7 +184,7 @@ stateDiagram-v2
 
 
 ### 7.2 Customer Pages (`customer@fooddelivery.test`)
-5. **User Profile (`/profile`):** Viewing email/role and editing full name and phone number.
+5. **User Profile (`/profile`):** Viewing email/role, editing full name & phone number, and changing password.
    - *[User Profile Page]*
    - <img width="703" height="319" alt="image" src="https://github.com/user-attachments/assets/7e43f732-3e73-4c06-9876-445eb3523856" />
     
@@ -204,7 +214,7 @@ stateDiagram-v2
 
 
 ### 7.3 Restaurant Owner Pages (`owner1@fooddelivery.test` / `owner2@fooddelivery.test`)
-10. **Owner Dashboard (`/owner/dashboard`):** Owner's own revenue, total orders, delivered orders, recent orders, and owned restaurants.
+10. **Owner Dashboard (`/owner/dashboard`):** Owner's own revenue, total orders, delivered orders, recent orders, latest reviews, and owned restaurants.
     - *[Owner Dashboard]*
     - <img width="707" height="317" alt="image" src="https://github.com/user-attachments/assets/98a9b5ed-5417-457d-a9f0-54721bcc6701" />
     - <img width="698" height="322" alt="image" src="https://github.com/user-attachments/assets/9d42bf6f-5bf9-4e45-8fbb-0c5fbd2993d4" />
@@ -219,7 +229,7 @@ stateDiagram-v2
 
 
 
-12. **Incoming Orders (`/owner/orders`):** Orders for the owner's restaurant only, status tabs, Order Details popup, and buttons to move status forward (`Start preparing → Send out → Mark delivered`).
+12. **Incoming Orders (`/owner/orders`):** Orders for the owner's restaurant only, status tabs, Order Details popup, and buttons to move status forward (`Start preparing → Send out → Mark delivered`) or cancel active orders.
     - *[Owner Incoming Orders + Order Details Popup]*
     - <img width="707" height="314" alt="image" src="https://github.com/user-attachments/assets/43a3f7ba-5eee-45ac-8f3f-599c4f228919" />
     - <img width="704" height="322" alt="image" src="https://github.com/user-attachments/assets/a70eaf34-1091-48c6-b2e6-fc2ffb9e09b1" />
@@ -227,7 +237,7 @@ stateDiagram-v2
 
 
 ### 7.4 Admin Pages (`admin@fooddelivery.test`)
-13. **Admin Dashboard (`/admin/dashboard`):** Total platform revenue, orders across all restaurants, order status summary, and restaurants list.
+13. **Admin Dashboard (`/admin/dashboard`):** Total platform revenue, orders across all restaurants, order status summary, latest reviews, and restaurants list.
     - *[Admin Dashboard]*
     - <img width="1411" height="646" alt="image" src="https://github.com/user-attachments/assets/7f0cefbb-9177-4f28-bb40-bc530a443811" />
     - <img width="1408" height="634" alt="image" src="https://github.com/user-attachments/assets/75b6a248-e3f8-4be5-bdf8-8fc4cc0fd94d" />
@@ -239,7 +249,7 @@ stateDiagram-v2
     - *[Revenue Summary Page]*
     - <img width="706" height="323" alt="image" src="https://github.com/user-attachments/assets/53e24fce-4774-43ef-96d1-5d35f8732105" />
 
-16. **Swagger API Page (`https://localhost:7000/swagger`):** Interactive API docs showing all 25 endpoints and JWT token login.
+16. **Swagger API Page (`https://localhost:7000/swagger`):** Interactive API docs showing all 26 endpoints and JWT token login.
     - *[Swagger UI]*
     - <img width="606" height="107" alt="image" src="https://github.com/user-attachments/assets/338cba50-db10-4cc4-b8ec-7baf52ff0159" />
     - <img width="673" height="423" alt="image" src="https://github.com/user-attachments/assets/42045443-799e-44e4-b40e-ca194b607c6b" />
