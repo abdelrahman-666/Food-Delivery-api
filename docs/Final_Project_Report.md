@@ -82,8 +82,8 @@ Every API request goes through these steps in order:
 
 ### Order Status Flow (`OrderStatusTransitions`)
 Orders follow strict rules so nobody can skip steps or move backwards:
-- Only a **Customer** can cancel their own order, and only while it is still `Pending`.
-- Only the **Restaurant Owner** (of that restaurant) or an **Admin** can move an order forward step by step (`Pending → Preparing → OutForDelivery → Delivered`). They cannot set an order to `Cancelled`.
+- A **Customer** can cancel their own order only while it is still `Pending`.
+- The **Restaurant Owner** (of that restaurant) or an **Admin** can move an order forward one step at a time (`Pending → Preparing → OutForDelivery → Delivered`). They can also cancel it at any time before it is `Delivered`.
 - Once an order reaches `Delivered`, the customer can leave a review.
 
 ```mermaid
