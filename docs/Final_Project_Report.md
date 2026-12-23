@@ -148,44 +148,103 @@ stateDiagram-v2
 
 ## 7. App Pages & Screenshots
 
-> **Before exporting to PDF:** Replace each placeholder line below with your own screenshot from the running app.
-
 ### 7.1 Guest Pages (Not Logged In)
 1. **Register Page (`/register`):** Creating a new Customer account (and showing validation/error message if email already exists).
-   - *[Insert Screenshot: Register Page]*
+   - *[Register Page]*
+   - <img width="701" height="320" alt="image" src="https://github.com/user-attachments/assets/a542ce4d-3824-49de-beae-51c4477c5786" />
+
 2. **Login Page (`/login`):** Logging in with email and password (and showing an error popup on wrong password).
-   - *[Insert Screenshot: Login Page]*
+   - *[Login Page]*
+   - <img width="707" height="320" alt="image" src="https://github.com/user-attachments/assets/6cd9a6cd-331b-4477-a4b8-c47847168b8e" />
+
 3. **Restaurants Catalog (`/restaurants`):** Browsing active restaurants with search, cuisine filter, max delivery fee, min rating, and pagination.
    - *[Insert Screenshot: Restaurants Catalog Page]*
-4. **Restaurant Details & Menu (`/restaurants/:id`):** Viewing restaurant info, rating, and menu items (no Add to Cart buttons for Guests).
+   - <img width="698" height="315" alt="image" src="https://github.com/user-attachments/assets/24575a8c-50d0-4858-9b01-2d3733f72ab4" />
+
+4. **Restaurant Details & Menu (`/restaurants/:id`):** Viewing restaurant info, rating, and menu items (no Add to Cart buttons for Guests)
    - *[Insert Screenshot: Restaurant Details Page (Guest View)]*
+   - <img width="710" height="326" alt="image" src="https://github.com/user-attachments/assets/7c41bd46-2e7b-4047-bfc8-510c56949d67" />
+   - <img width="707" height="260" alt="image" src="https://github.com/user-attachments/assets/eab3bdb0-8b93-410b-a31b-a683abe61d04" />
+   - <img width="702" height="371" alt="image" src="https://github.com/user-attachments/assets/6856ce1c-67ee-452a-b89f-4199c7ba59cc" />
+   - <img width="709" height="320" alt="image" src="https://github.com/user-attachments/assets/889af11b-ee87-4acf-9d04-b1fc4549f3b7" />
+   - <img width="704" height="320" alt="image" src="https://github.com/user-attachments/assets/4e7f45d6-ede4-4ff1-9f87-9e0ebe6d1c02" />
+
+
+
+
 
 ### 7.2 Customer Pages (`customer@fooddelivery.test`)
 5. **User Profile (`/profile`):** Viewing email/role and editing full name and phone number.
-   - *[Insert Screenshot: User Profile Page]*
+   - *[User Profile Page]*
+   - <img width="703" height="319" alt="image" src="https://github.com/user-attachments/assets/7e43f732-3e73-4c06-9876-445eb3523856" />
+    
 6. **Cart & Checkout (`/cart`):** Cart items, +/- quantity buttons, subtotal + delivery fee + total, delivery address input, and Place Order button.
-   - *[Insert Screenshot: Cart & Checkout Page]*
+   - *[Cart & Checkout Page]*
+   - <img width="685" height="413" alt="image" src="https://github.com/user-attachments/assets/2b9eb538-654f-4ffe-a564-4fee188dff23" />
+   - <img width="665" height="434" alt="image" src="https://github.com/user-attachments/assets/0b8c8672-c3bb-4531-aaa8-bb8305129d5d" />
+
+
 7. **My Orders (`/my-orders`):** Customer order history table with status badges, Track button, and Cancel popup for `Pending` orders.
    - *[Insert Screenshot: My Orders Page + Cancel Popup]*
+   - <img width="670" height="438" alt="image" src="https://github.com/user-attachments/assets/ff7fc6b1-487e-4dc8-96ca-0f0540fd1792" />
+   - <img width="617" height="436" alt="image" src="https://github.com/user-attachments/assets/bb244f77-674f-4a2c-bd18-db6ba3597587" />
+
+
 8. **Order Tracking (`/orders/:id`):** 4-step order progress bar (`Pending → Preparing → OutForDelivery → Delivered`) that refreshes every 10 seconds, plus items and address.
-   - *[Insert Screenshot: Order Tracking Page]*
+   - *[Order Tracking Page]*
+   - <img width="642" height="442" alt="image" src="https://github.com/user-attachments/assets/63a85284-5dbd-4bc4-87e0-4105a86eed8d" />
+   - <img width="706" height="319" alt="image" src="https://github.com/user-attachments/assets/4cc29953-a9c2-479e-bfc5-4b3a70513386" />
+
+
 9. **Rating & Reviews:** Adding a 1–5 star rating and comment on a `Delivered` order, and seeing it on the restaurant page.
-   - *[Insert Screenshot: Review Form & Restaurant Reviews]*
+   - *[Review Form & Restaurant Reviews]*
+   - <img width="707" height="316" alt="image" src="https://github.com/user-attachments/assets/494b0747-c19a-4103-845a-92a41a660dad" />
+
 
 ### 7.3 Restaurant Owner Pages (`owner1@fooddelivery.test` / `owner2@fooddelivery.test`)
 10. **Owner Dashboard (`/owner/dashboard`):** Owner's own revenue, total orders, delivered orders, recent orders, and owned restaurants.
-    - *[Insert Screenshot: Owner Dashboard]*
+    - *[Owner Dashboard]*
+    - <img width="707" height="317" alt="image" src="https://github.com/user-attachments/assets/98a9b5ed-5417-457d-a9f0-54721bcc6701" />
+    - <img width="698" height="322" alt="image" src="https://github.com/user-attachments/assets/9d42bf6f-5bf9-4e45-8fbb-0c5fbd2993d4" />
+
+    
+
+
+
 11. **Manage Menu Items (`/manage-menu-items`):** Viewing menu items, adding/editing an item with image preview, and turning availability on/off.
-    - *[Insert Screenshot: Manage Menu Items & Form Page]*
+    - *[Manage Menu Items & Form Page]*
+    - <img width="707" height="320" alt="image" src="https://github.com/user-attachments/assets/aa414f00-6de0-4b66-904b-8c2daf130ecd" />
+    - <img width="704" height="325" alt="image" src="https://github.com/user-attachments/assets/9d6c4aea-463c-438d-89df-b92fe0b93581" />
+
+
 12. **Incoming Orders (`/owner/orders`):** Orders for the owner's restaurant only, status tabs, Order Details popup, and buttons to move status forward (`Start preparing → Send out → Mark delivered`).
-    - *[Insert Screenshot: Owner Incoming Orders + Order Details Popup]*
+    - *[Owner Incoming Orders + Order Details Popup]*
+    - <img width="707" height="314" alt="image" src="https://github.com/user-attachments/assets/43a3f7ba-5eee-45ac-8f3f-599c4f228919" />
+    - <img width="704" height="322" alt="image" src="https://github.com/user-attachments/assets/a70eaf34-1091-48c6-b2e6-fc2ffb9e09b1" />
+
+
 
 ### 7.4 Admin Pages (`admin@fooddelivery.test`)
 13. **Admin Dashboard (`/admin/dashboard`):** Total platform revenue, orders across all restaurants, order status summary, and restaurants list.
-    - *[Insert Screenshot: Admin Dashboard]*
+    - *[: Admin Dashboard]*
+    - <img width="1411" height="646" alt="image" src="https://github.com/user-attachments/assets/7f0cefbb-9177-4f28-bb40-bc530a443811" />
+    - <img width="1408" height="634" alt="image" src="https://github.com/user-attachments/assets/75b6a248-e3f8-4be5-bdf8-8fc4cc0fd94d" />
+    - <img width="1423" height="643" alt="image" src="https://github.com/user-attachments/assets/2913eb5d-9ff4-46fe-80a3-d93edf77231a" />
 14. **Manage Restaurants & Add Restaurant (`/manage-restaurants`, `/manage-restaurants/new`):** Choosing an owner from the dropdown, creating a new owner with the `+ Add Owner` popup, and activating/deactivating restaurants.
-    - *[Insert Screenshot: Manage Restaurants & Add Restaurant / Add Owner Popup]*
+    - *[Manage Restaurants & Add Restaurant / Add Owner Popup]*
+    - <img width="705" height="317" alt="image" src="https://github.com/user-attachments/assets/f7d44e0c-e3be-472f-ab80-e1efaf49ad75" />
+
 15. **Revenue Summary (`/admin/revenue`):** Total revenue from `Delivered` orders, order counts by status, and revenue table per restaurant.
-    - *[Insert Screenshot: Revenue Summary Page]*
+    - *[Revenue Summary Page]*
+    - <img width="706" height="323" alt="image" src="https://github.com/user-attachments/assets/53e24fce-4774-43ef-96d1-5d35f8732105" />
+
 16. **Swagger API Page (`https://localhost:7000/swagger`):** Interactive API docs showing all 25 endpoints and JWT token login.
-    - *[Insert Screenshot: Swagger UI]*
+    - *[Swagger UI]*
+    - <img width="606" height="107" alt="image" src="https://github.com/user-attachments/assets/338cba50-db10-4cc4-b8ec-7baf52ff0159" />
+    - <img width="673" height="423" alt="image" src="https://github.com/user-attachments/assets/42045443-799e-44e4-b40e-ca194b607c6b" />
+    - <img width="641" height="425" alt="image" src="https://github.com/user-attachments/assets/0f590278-5e60-4620-9554-351c93b1ef0f" />
+    - <img width="695" height="437" alt="image" src="https://github.com/user-attachments/assets/71499e8e-1f18-43a4-9892-6366198206d0" />
+
+
+
+
